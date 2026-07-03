@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Pencil } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
@@ -39,6 +39,7 @@ const priorityOptions = [
 export default function Tickets() {
     const navigate = useNavigate();
     const { user } = useAuthStore();
+    useEffect(() => { document.title = 'Tickets — IT Support'; }, []);
     const isAgent = user?.role === 'agent' || user?.role === 'admin';
 
     const [search, setSearch] = useState('');

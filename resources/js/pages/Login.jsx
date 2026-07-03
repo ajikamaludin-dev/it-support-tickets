@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useAuthStore from '@/store/auth';
 import { Button } from '@/components/ui/button';
@@ -10,6 +10,7 @@ import { Ticket } from 'lucide-react';
 export default function Login() {
     const navigate = useNavigate();
     const { login, isLoading } = useAuthStore();
+    useEffect(() => { document.title = 'Login — IT Support'; }, []);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');

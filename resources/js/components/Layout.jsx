@@ -1,6 +1,7 @@
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Ticket, Tags, Users as UsersIcon, LogOut, User, Menu } from 'lucide-react';
+import { LayoutDashboard, Ticket, Tags, Users as UsersIcon, LogOut, User, Menu, Moon, Sun } from 'lucide-react';
 import useAuthStore from '@/store/auth';
+import { useTheme } from '@/hooks/useTheme';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -8,6 +9,7 @@ import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
+    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
@@ -73,6 +75,7 @@ function UserMenu() {
                     <User className="h-4 w-4" />
                     {user?.email}
                 </DropdownMenuItem>
+                <DropdownMenuSeparator />
                 <DropdownMenuItem className="gap-2 text-red-600" onClick={handleLogout}>
                     <LogOut className="h-4 w-4" />
                     Logout
@@ -83,6 +86,8 @@ function UserMenu() {
 }
 
 export default function Layout() {
+    const { theme, toggle } = useTheme();
+
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
             {/* Desktop sidebar */}
@@ -120,8 +125,11 @@ export default function Layout() {
                 </SheetContent>
             </Sheet>
 
-            {/* Mobile topbar */}
-            <header className="flex h-16 items-center justify-end gap-4 border-b bg-white px-4 lg:ml-64 lg:px-8 dark:bg-gray-900 dark:border-gray-800">
+            {/* Topbar */}
+            <header className="flex h-16 items-center justify-end gap-2 border-b bg-white px-4 lg:ml-64 lg:px-8 dark:bg-gray-900 dark:border-gray-800">
+                <Button variant="ghost" size="icon" onClick={toggle} className="text-muted-foreground">
+                    {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                </Button>
                 <UserMenu />
             </header>
 

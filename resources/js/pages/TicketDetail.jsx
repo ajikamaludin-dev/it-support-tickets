@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -64,6 +64,8 @@ export default function TicketDetail() {
         },
         onError: (err) => toast.error(err.message || 'Failed to add comment'),
     });
+
+    useEffect(() => { document.title = `Ticket #${id} — IT Support`; }, [id]);
 
     const ticket = ticketData?.data;
     const comments = commentsData?.data || [];

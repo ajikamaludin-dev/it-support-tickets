@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/services/api';
@@ -23,6 +23,7 @@ import { toast } from 'sonner';
 
 export default function Users() {
     const queryClient = useQueryClient();
+    useEffect(() => { document.title = 'Users — IT Support'; }, []);
     const [dialogOpen, setDialogOpen] = useState(false);
     const [deleteId, setDeleteId] = useState(null);
     const [editUser, setEditUser] = useState(null);

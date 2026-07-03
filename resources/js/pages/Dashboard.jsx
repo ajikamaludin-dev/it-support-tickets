@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Ticket, AlertCircle, Clock, TrendingUp, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,6 +21,7 @@ const statCards = [
 export default function Dashboard() {
     const { user } = useAuthStore();
     const { data: statsData, isLoading: statsLoading } = useDashboard();
+    useEffect(() => { document.title = 'Dashboard — IT Support'; }, []);
     const { data: recentData, isLoading: recentLoading } = useRecentTickets();
     const navigate = useNavigate();
     const stats = statsData?.data || {};
