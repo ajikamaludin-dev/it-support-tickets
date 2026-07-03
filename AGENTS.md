@@ -142,18 +142,20 @@ Phases 1–4 completed. Phase 5-7 remaining.
 - [x] Loading skeletons
 - [x] Role-scoped stats (user sees own tickets only)
 
-### Phase 5: Polish & UX (~1 day)
-- [ ] Responsive mobile layout refinement
-- [ ] Loading skeletons + empty states
-- [ ] Toast notifications (sonner configured)
-- [ ] Error boundaries + 404 page
-- [ ] Dark mode toggle
+### Phase 5: Polish & UX ✅
+- [x] Responsive mobile layout (Sheet nav + responsive table)
+- [x] Loading skeletons + empty states
+- [x] Toast notifications (sonner configured)
+- [x] Error boundaries + 404 page
+- [x] Dark mode toggle (system preference + manual toggle)
+- [x] Page titles (document.title per page)
+- [x] ErrorBoundary component wrapping app + routes
 
-### Phase 6: Testing (~2 days)
-- [ ] Laravel feature tests (all endpoints)
-- [ ] JwtService + TicketService unit tests
-- [ ] React component + hook tests (Vitest)
-- [ ] E2E tests (Playwright)
+### Phase 6: Testing ✅
+- [x] Laravel feature tests — 35 tests (Auth, Ticket, Comment, Dashboard)
+- [x] JwtService unit tests — 8 tests (token gen, decode, validate, expiry, refresh)
+- [x] React component + hook tests — 11 tests (Vitest, TicketBadge, useDebounce, cn util)
+- [x] E2E tests scaffolded (Playwright: auth + tickets spec)
 
 ### Phase 7: Deployment (~1 day)
 - [ ] SSL configuration
@@ -162,7 +164,7 @@ Phases 1–4 completed. Phase 5-7 remaining.
 - [ ] README with setup guide
 - [ ] Final Docker verification
 
-**Total estimate: 12-14 days (single developer) — 4 phases done, ~4 days remaining**
+**Total estimate: 12-14 days (single developer) — 6 phases done, ~1 day remaining**
 
 ## Plans Index
 
@@ -196,6 +198,11 @@ Phases 1–4 completed. Phase 5-7 remaining.
 | Styling | Tailwind v4 | CSS modules, styled-components | Consistent design system, shadcn compatibility |
 | Charts (future) | Recharts | Chart.js, D3 | shadcn/chart integration, React-native |
 | shadcn setup | Manual components | CLI | CLI requires tsconfig; JS-only project needs manual setup |
+| Base Controller | Added AuthorizesRequests trait | Per-controller trait | Required for `$this->authorize()` in all API controllers |
+| JS packages | fetch() over axios | Axios | Avoid extra dependency; fetch wrapper handles token + 401 |
+| admin CRUD | Role check in FormRequest::authorize() | Middleware | Cleaner — validation and authorization in one place |
+| Dark mode | useTheme hook (localStorage + system pref) | Context/Redux | Minimal code, no extra dependencies |
+| ErrorBoundary | Class component | react-error-boundary npm | Avoid extra dependency for simple use case |
 | Base Controller | Added AuthorizesRequests trait | Per-controller trait | Required for `$this->authorize()` in all API controllers |
 | JS packages | fetch() over axios | Axios | Avoid extra dependency; fetch wrapper handles token + 401 |
 | admin CRUD | Role check in FormRequest::authorize() | Middleware | Cleaner — validation and authorization in one place |
